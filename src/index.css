@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  
+  --color-brand-dark: #0F172A;
+  --color-brand-blue: #0077FF;
+  --color-brand-light: #F8FAFC;
+  --color-brand-gray: #64748B;
+  --color-brand-accent: #00D1FF;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-light text-brand-dark font-sans antialiased;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-slate-200 rounded-full hover:bg-slate-300 transition-colors;
+  }
+
+  /* Responsive Table Container */
+  .table-responsive {
+    @apply w-full overflow-x-auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Prevent text selection on buttons during rapid clicks */
+  button {
+    @apply select-none;
+  }
+
+  /* Fix for Samsung 360 and similar small height laptops */
+  @media (max-height: 800px) {
+    .admin-sidebar-nav {
+      @apply py-2;
+    }
+  }
+}

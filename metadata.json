@@ -1,0 +1,8 @@
+{
+  "name": "Remix Criattus Solutions Cleaner",
+  "description": "Professionelle Gebäudereinigung und Hausbetreuung in Gera, Deutschland. Spezialisten für Werterhaltung und Objektpflege.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

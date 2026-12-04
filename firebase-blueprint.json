@@ -1,0 +1,634 @@
+{
+  "entities": {
+    "Client": {
+      "title": "Client",
+      "description": "A client of the cleaning service",
+      "type": "object",
+      "properties": {
+        "client_number": { "type": "string" },
+        "email": { "type": "string" },
+        "password": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "tax_id": { "type": "string" },
+        "client_type": { "type": "string", "enum": ["private", "company"] },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name"]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "An invoice for services rendered",
+      "type": "object",
+      "properties": {
+        "invoice_number": { "type": "string" },
+        "client_id": { "type": "string" },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "raw_discount": { "type": "number" },
+        "discount_type": { "type": "string", "enum": ["fixed", "percent"] },
+        "net_amount": { "type": "number" },
+        "vat_total": { "type": "number" },
+        "amount": { "type": "number" },
+        "date": { "type": "string" },
+        "due_date": { "type": "string" },
+        "status": { "type": "string" },
+        "notes": { "type": "string" },
+        "payment_type": { "type": "string" },
+        "is_vat_exempt": { "type": "boolean" },
+        "created_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Contract": {
+      "title": "Contract",
+      "description": "A service contract",
+      "type": "object",
+      "properties": {
+        "client_id": { "type": "string" },
+        "client_name": { "type": "string" },
+        "monthly_price": { "type": "number" },
+        "status": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "A cleaning appointment",
+      "type": "object",
+      "properties": {
+        "client_id": { "type": "string" },
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "status": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "CleaningReport": {
+      "title": "Cleaning Report",
+      "description": "A report of a cleaning session",
+      "type": "object",
+      "properties": {
+        "client_id": { "type": "string" },
+        "appointment_id": { "type": "string" },
+        "notes": { "type": "string" },
+        "checklist": { "type": "array" },
+        "gallery": { "type": "array" },
+        "created_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "SharedFile": {
+      "title": "Shared File",
+      "description": "A file shared with a client",
+      "type": "object",
+      "properties": {
+        "client_id": { "type": "string" },
+        "file_name": { "type": "string" },
+        "file_url": { "type": "string" },
+        "uploaded_by": { "type": "string" },
+        "document_title": { "type": "string" },
+        "description": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "OpsBuilding": {
+      "title": "Operational Building",
+      "description": "A building managed for cleaning",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "buildingName": { "type": "string" },
+        "address": { "type": "string" },
+        "city": { "type": "string" },
+        "zip": { "type": "string" },
+        "frequency": { "type": "string" },
+        "estimatedDuration": { "type": "number" },
+        "status": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "OpsInventory": {
+      "title": "Operational Inventory",
+      "description": "Cleaning supplies inventory",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "currentQuantity": { "type": "number" },
+        "minQuantity": { "type": "number" },
+        "idealQuantity": { "type": "number" },
+        "unit": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "OpsVisit": {
+      "title": "Operational Visit",
+      "description": "A recorded cleaning visit",
+      "type": "object",
+      "properties": {
+        "buildingId": { "type": "string" },
+        "buildingName": { "type": "string" },
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "status": { "type": "string" },
+        "assignedStaff": { "type": "array" },
+        "created_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Referral": {
+      "title": "Referral",
+      "description": "A customer recommendation and voucher reward mapping",
+      "type": "object",
+      "properties": {
+        "referrerName": { "type": "string" },
+        "referrerContact": { "type": "string" },
+        "referredCustomerName": { "type": "string" },
+        "referredCustomerContact": { "type": "string" },
+        "cleaningType": { "type": "string" },
+        "address": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["ausstehend", "bezahlt", "abbruch"] },
+        "voucherCode": { "type": "string" },
+        "voucherBenefit": { "type": "string", "enum": ["1_stunde_kostenlos", "10_rabatt"] },
+        "voucherStatus": { "type": "string", "enum": ["inaktiv", "aktiv", "benutzt"] },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["referrerName", "referrerContact", "referredCustomerName", "referredCustomerContact", "cleaningType", "voucherCode"]
+    },
+    "FiscalRecord": {
+      "title": "Fiscal Record",
+      "description": "A monthly tax/fiscal record for Elster and Finanzamt reporting",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string" },
+        "client_name": { "type": "string" },
+        "invoice_number": { "type": "string" },
+        "description": { "type": "string" },
+        "brutto": { "type": "number" },
+        "netto": { "type": "number" },
+        "iva_amount": { "type": "number" },
+        "iva_rate": { "type": "string" },
+        "payment_method": { "type": "string" },
+        "status": { "type": "string" },
+        "notes": { "type": "string" },
+        "included_in_report": { "type": "boolean" },
+        "pdf_link": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "IncomeEntry": {
+      "title": "Income Entry",
+      "description": "An internal income entry for business revenue control",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string" },
+        "client_name": { "type": "string" },
+        "invoice_number": { "type": "string" },
+        "service_type": { "type": "string" },
+        "description": { "type": "string" },
+        "netto": { "type": "number" },
+        "iva_amount": { "type": "number" },
+        "brutto": { "type": "number" },
+        "iva_rate": { "type": "string", "enum": ["0", "7", "19", "13b"] },
+        "payment_method": { "type": "string", "enum": ["cash", "transfer", "card", "paypal", "other"] },
+        "status": { "type": "string", "enum": ["paid", "pending", "partial", "cancelled"] },
+        "expected_payment_date": { "type": "string" },
+        "actual_payment_date": { "type": "string" },
+        "notes": { "type": "string" },
+        "pdf_link": { "type": "string" },
+        "is_confirmed": { "type": "boolean" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["date", "client_name"]
+    },
+    "IncomeBudget": {
+      "title": "Income Budget",
+      "description": "A monthly budget and target configuration",
+      "type": "object",
+      "properties": {
+        "month": { "type": "string" },
+        "year": { "type": "string" },
+        "target_brutto": { "type": "number" },
+        "target_netto": { "type": "number" },
+        "min_target": { "type": "number" },
+        "ideal_target": { "type": "number" },
+        "target_per_client": { "type": "string" },
+        "notes": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["month", "year"]
+    },
+    "FamilyEntry": {
+      "title": "Family Entry",
+      "description": "An entry for family income control",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string" },
+        "type": { "type": "string" },
+        "person_name": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "netto": { "type": "number" },
+        "brutto": { "type": "number" },
+        "origin": { "type": "string" },
+        "status": { "type": "string" },
+        "expected_date": { "type": "string" },
+        "received_date": { "type": "string" },
+        "notes": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["date", "type", "person_name", "brutto"]
+    },
+    "FamilyExpense": {
+      "title": "Family Expense",
+      "description": "A family expense record (fixed or variable)",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string" },
+        "expense_type": { "type": "string", "enum": ["fixed", "variable"] },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "amount": { "type": "number" },
+        "person_responsible": { "type": "string" },
+        "payment_method": { "type": "string" },
+        "status": { "type": "string" },
+        "due_date": { "type": "string" },
+        "paid_date": { "type": "string" },
+        "notes": { "type": "string" },
+        "recurring": { "type": "boolean" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["date", "expense_type", "category", "amount"]
+    },
+    "FamilyBenefit": {
+      "title": "Family Benefit",
+      "description": "Family benefit registration",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "person_related": { "type": "string" },
+        "expected_amount": { "type": "number" },
+        "received_amount": { "type": "number" },
+        "expected_date": { "type": "string" },
+        "received_date": { "type": "string" },
+        "frequency": { "type": "string" },
+        "status": { "type": "string" },
+        "payer_org": { "type": "string" },
+        "notes": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "expected_amount", "frequency", "status"]
+    },
+    "FamilyPlanning": {
+      "title": "Family Planning",
+      "description": "Monthly family budget planning and limits",
+      "type": "object",
+      "properties": {
+        "month": { "type": "string" },
+        "year": { "type": "string" },
+        "expected_income": { "type": "number" },
+        "expected_expense": { "type": "number" },
+        "expected_savings": { "type": "number" },
+        "savings_goal": { "type": "number" },
+        "variable_expense_limit": { "type": "number" },
+        "supermarket_limit": { "type": "number" },
+        "leisure_limit": { "type": "number" },
+        "transport_limit": { "type": "number" },
+        "family_kids_limit": { "type": "number" },
+        "notes": { "type": "string" },
+        "is_closed": { "type": "boolean" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["month", "year"]
+    },
+    "FamilyGoal": {
+      "title": "Family Goal",
+      "description": "Family financial savings goal",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "target_amount": { "type": "number" },
+        "saved_amount": { "type": "number" },
+        "remaining_amount": { "type": "number" },
+        "deadline": { "type": "string" },
+        "category": { "type": "string" },
+        "priority": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "target_amount", "saved_amount"]
+    },
+    "FamilyLoan": {
+      "title": "Family Loan",
+      "description": "Family cash debt or loan records",
+      "type": "object",
+      "properties": {
+        "description": { "type": "string" },
+        "total_amount": { "type": "number" },
+        "total_installments": { "type": "number" },
+        "paid_installments": { "type": "number" },
+        "monthly_payment": { "type": "number" },
+        "borrower_or_lender": { "type": "string" },
+        "category": { "type": "string" },
+        "notes": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["description", "total_amount", "total_installments", "paid_installments"]
+    },
+    "FamilyReservePlan": {
+      "title": "Family Reserve Plan",
+      "description": "Family purchasing reserve models and planning like house, foodtruck or trips",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "target_amount": { "type": "number" },
+        "current_saved": { "type": "number" },
+        "monthly_contribution": { "type": "number" },
+        "category": { "type": "string", "enum": ["house", "foodtruck", "trip", "other"] },
+        "target_date": { "type": "string" },
+        "notes": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "target_amount", "current_saved"]
+    },
+    "FooterGallery": {
+      "title": "Footer Gallery",
+      "description": "Photos and videos displayed beautifully on the website footer",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "url": { "type": "string" },
+        "type": { "type": "string", "enum": ["image", "video"] },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["url", "type"]
+    },
+    "WorkedHour": {
+      "title": "Worked Hour",
+      "description": "Daily record of hours worked for a client",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string" },
+        "clientName": { "type": "string" },
+        "serviceType": { "type": "string" },
+        "serviceDate": { "type": "string" },
+        "locationName": { "type": "string" },
+        "address": { "type": "string" },
+        "quantityUnits": { "type": "number" },
+        "hoursPerUnit": { "type": "number" },
+        "totalHours": { "type": "number" },
+        "hourlyRateNet": { "type": "number" },
+        "vatRate": { "type": "number" },
+        "totalNet": { "type": "number" },
+        "totalVat": { "type": "number" },
+        "totalGross": { "type": "number" },
+        "notes": { "type": "string" },
+        "beforePhotos": { "type": "array" },
+        "afterPhotos": { "type": "array" },
+        "extraPhotos": { "type": "array" },
+        "paymentStatus": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string" }
+      },
+      "required": ["clientId", "serviceType", "serviceDate"]
+    },
+    "MonthlyHourReport": {
+      "title": "Monthly Hour Report",
+      "description": "Monthly hour compilation and payment status report",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string" },
+        "clientName": { "type": "string" },
+        "month": { "type": "string" },
+        "year": { "type": "string" },
+        "totalHours": { "type": "number" },
+        "totalNet": { "type": "number" },
+        "totalVat": { "type": "number" },
+        "totalGross": { "type": "number" },
+        "reportPdfUrl": { "type": "string" },
+        "paymentStatus": { "type": "string" },
+        "sentToClient": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientId", "month", "year"]
+    },
+    "CustomerDocument": {
+      "title": "Customer Document",
+      "description": "A secure document uploaded for a client",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerEmail": { "type": "string" },
+        "companyName": { "type": "string" },
+        "title": { "type": "string" },
+        "documentType": { "type": "string", "enum": ["Vertrag", "Rechnung", "Angebot", "Steuerdokument", "Reinigungsplan", "Einsatzbericht", "Sonstiges"] },
+        "description": { "type": "string" },
+        "fileName": { "type": "string" },
+        "fileUrl": { "type": "string" },
+        "filePath": { "type": "string" },
+        "mimeType": { "type": "string" },
+        "size": { "type": "number" },
+        "visibleToCustomer": { "type": "boolean" },
+        "uploadedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerId", "title", "documentType", "fileName", "fileUrl"]
+    },
+    "SepaClient": {
+      "title": "SEPA Client",
+      "description": "An independent client for SEPA cancellations and mandates",
+      "type": "object",
+      "properties": {
+        "recipientName": { "type": "string" },
+        "recipientContact": { "type": "string" },
+        "recipientStreet": { "type": "string" },
+        "recipientZipCity": { "type": "string" },
+        "customerNumber": { "type": "string" },
+        "contractNumber": { "type": "string" },
+        "iban": { "type": "string" },
+        "bic": { "type": "string" },
+        "bankName": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientName", "recipientStreet", "recipientZipCity"]
+    },
+    "CustomerAppointment": {
+      "title": "Customer Appointment",
+      "description": "An appointment booked internally by a logged-in customer in Kundenbereich",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerEmail": { "type": "string" },
+        "serviceType": { "type": "string" },
+        "objectAddress": { "type": "string" },
+        "date": { "type": "string" },
+        "startTime": { "type": "string" },
+        "endTime": { "type": "string" },
+        "durationHours": { "type": "number" },
+        "status": { "type": "string", "enum": ["Angefragt", "Bestätigt", "Abgelehnt", "Erledigt"] },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string" },
+        "source": { "type": "string" }
+      }
+    },
+    "PersonalAgenda": {
+      "title": "Personal Agenda",
+      "description": "A personal calendar event or note in Portuguese and Italian",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "date": { "type": "string" },
+        "title": { "type": "string" },
+        "notes": { "type": "string" },
+        "type": { "type": "string", "enum": ["appointment", "note"] },
+        "startTime": { "type": "string" },
+        "endTime": { "type": "string" },
+        "language": { "type": "string" },
+        "color": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["date", "title", "type"]
+    }
+  },
+  "firestore": {
+    "/footer_gallery/{itemId}": {
+      "schema": "FooterGallery",
+      "description": "Gallery of work photos and videos displayed above the page footer"
+    },
+    "/family_loans/{loanId}": {
+      "schema": "FamilyLoan",
+      "description": "Family loan and debt records"
+    },
+    "/family_reserve_plans/{planId}": {
+      "schema": "FamilyReservePlan",
+      "description": "Family long-term reserve planning records"
+    },
+    "/family_entries/{entryId}": {
+      "schema": "FamilyEntry",
+      "description": "Family income records"
+    },
+    "/family_expenses/{expenseId}": {
+      "schema": "FamilyExpense",
+      "description": "Family expense records"
+    },
+    "/family_benefits/{benefitId}": {
+      "schema": "FamilyBenefit",
+      "description": "Family benefits records"
+    },
+    "/family_plannings/{planningId}": {
+      "schema": "FamilyPlanning",
+      "description": "Family monthly plannings and limits"
+    },
+    "/family_goals/{goalId}": {
+      "schema": "FamilyGoal",
+      "description": "Family financial goal records"
+    },
+    "/family_alteration_logs/{logId}": {
+      "schema": { "type": "object" },
+      "description": "Family budget alteration logs"
+    },
+    "/income_entries/{entryId}": {
+      "schema": "IncomeEntry",
+      "description": "Monthly business income records"
+    },
+    "/income_budgets/{budgetId}": {
+      "schema": "IncomeBudget",
+      "description": "Monthly business income targets and budgets"
+    },
+    "/fiscal_records/{recordId}": {
+      "schema": "FiscalRecord",
+      "description": "Elster and Finanzamt fiscal records"
+    },
+    "/referrals/{referralId}": {
+      "schema": "Referral",
+      "description": "Client referral program records"
+    },
+    "/clients/{clientId}": {
+      "schema": "Client",
+      "description": "Client documents"
+    },
+    "/invoices/{invoiceId}": {
+      "schema": "Invoice",
+      "description": "Invoice documents"
+    },
+    "/contracts/{contractId}": {
+      "schema": "Contract",
+      "description": "Contract documents"
+    },
+    "/appointments/{appointmentId}": {
+      "schema": "Appointment",
+      "description": "Appointment documents"
+    },
+    "/cleaning_reports/{reportId}": {
+      "schema": "CleaningReport",
+      "description": "Cleaning report documents"
+    },
+    "/shared_files/{fileId}": {
+      "schema": "SharedFile",
+      "description": "Shared file documents"
+    },
+    "/ops_buildings/{buildingId}": {
+      "schema": "OpsBuilding",
+      "description": "Operational buildings"
+    },
+    "/ops_inventory/{itemId}": {
+      "schema": "OpsInventory",
+      "description": "Inventory items"
+    },
+    "/ops_visits/{visitId}": {
+      "schema": "OpsVisit",
+      "description": "Recorded visits"
+    },
+    "/ops_schedules/{scheduleId}": {
+      "schema": { "type": "object" },
+      "description": "Weekly schedules"
+    },
+    "/worked_hours/{workedHourId}": {
+      "schema": "WorkedHour",
+      "description": "Worked hours daily tracking"
+    },
+    "/monthly_hour_reports/{reportId}": {
+      "schema": "MonthlyHourReport",
+      "description": "Monthly hour compilation and PDF report metadata"
+    },
+    "/customer_appointments/{appointmentId}": {
+      "schema": "CustomerAppointment",
+      "description": "Appointments booked internally by customer in Kundenbereich"
+    },
+    "/customer_documents/{documentId}": {
+      "schema": "CustomerDocument",
+      "description": "Secure documents uploaded specifically for clients"
+    },
+    "/sepa_clients/{sepaClientId}": {
+      "schema": "SepaClient",
+      "description": "Independent SEPA clients"
+    },
+    "/personal_agenda/{itemId}": {
+      "schema": "PersonalAgenda",
+      "description": "Personal calendar events and notes"
+    },
+    "/settings/{key}": {
+      "schema": { "type": "object", "properties": { "value": { "type": "string" } } },
+      "description": "Application settings"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    // Collection: clients
+    // Fields: name, email, password, phone, address, tax_id, client_number, client_type, status, created_at
+    //
+    // Collection: invoices
+    // Fields: invoice_number, client_id, subtotal, discount, net_amount, vat_total, amount, date, due_date, status, notes, payment_type, is_vat_exempt, created_at
+    //
+    // Collection: settings
+    // Fields: value
+    // ===============================================================
+
+    // Helper Functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && 
+        (exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+         request.auth.token.email == "admincleaner@criattussolution.com");
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Rules
+    match /{path=**} {
+      allow read, write: if true;
+    }
+  }
+}
